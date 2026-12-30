@@ -1,0 +1,14 @@
+@model EmprestimoViewModel
+@{ ViewData["Title"] = "Excluir empréstimo"; }
+<h1>Excluir empréstimo</h1>
+<div class="alert alert-warning">Confirma a exclusão deste empréstimo?</div>
+<dl class="row">
+    <dt class="col-sm-3">Aluno</dt><dd class="col-sm-9">@Model.NomeAluno</dd>
+    <dt class="col-sm-3">Livro</dt><dd class="col-sm-9">@Model.TituloLivro</dd>
+    <dt class="col-sm-3">Data do empréstimo</dt><dd class="col-sm-9">@Model.DataEmprestimo.ToString("dd/MM/yyyy")</dd>
+    <dt class="col-sm-3">Devolução</dt><dd class="col-sm-9">@(Model.DataDevolucao?.ToString("dd/MM/yyyy") ?? "Pendente")</dd>
+</dl>
+<form asp-action="Delete" method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <button type="submit" class="btn btn-danger">Excluir</button> <a class="btn btn-secondary" asp-action="Index">Cancelar</a>
+</form>

@@ -1,0 +1,14 @@
+@model EmprestimoViewModel
+@{ ViewData["Title"] = "Novo empréstimo"; }
+<h1>Novo empréstimo</h1>
+@if (!Model.Alunos.Any() || !Model.Livros.Any())
+{
+    <div class="alert alert-warning">Cadastre ao menos um aluno e um livro com exemplares disponíveis antes de registrar um empréstimo.</div>
+}
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3"><label asp-for="IdAluno" class="form-label"></label><select asp-for="IdAluno" asp-items="Model.Alunos" class="form-select"><option value="">Selecione o aluno</option></select><span asp-validation-for="IdAluno" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="IdLivro" class="form-label"></label><select asp-for="IdLivro" asp-items="Model.Livros" class="form-select"><option value="">Selecione o livro</option></select><span asp-validation-for="IdLivro" class="text-danger"></span></div>
+    <button class="btn btn-primary" type="submit" disabled="@(Model.Alunos.Any() && Model.Livros.Any() ? null : "disabled")">Registrar empréstimo</button> <a class="btn btn-secondary" asp-action="Index">Cancelar</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

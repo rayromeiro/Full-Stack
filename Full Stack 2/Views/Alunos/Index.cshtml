@@ -1,0 +1,19 @@
+@model IEnumerable<AlunoViewModel>
+@{ ViewData["Title"] = "Alunos"; }
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Alunos</h1>
+    <a class="btn btn-primary" asp-action="Create">Cadastrar aluno</a>
+</div>
+<table class="table table-striped">
+    <thead><tr><th>Nome</th><th>Matrícula</th><th>Nascimento</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var aluno in Model)
+    {
+        <tr>
+            <td>@aluno.Nome</td><td>@aluno.Matricula</td><td>@aluno.DataNascimento.ToString("dd/MM/yyyy")</td>
+            <td class="text-end"><a asp-action="Edit" asp-route-id="@aluno.Id">Editar</a> | <a asp-action="Delete" asp-route-id="@aluno.Id">Excluir</a></td>
+        </tr>
+    }
+    </tbody>
+</table>
+@if (!Model.Any()) { <p class="text-muted">Nenhum aluno cadastrado.</p> }

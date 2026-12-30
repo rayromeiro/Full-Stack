@@ -1,0 +1,12 @@
+@model LivroViewModel
+@{ ViewData["Title"] = "Cadastrar livro"; }
+<h1>Cadastrar livro</h1>
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3"><label asp-for="Titulo" class="form-label"></label><input asp-for="Titulo" class="form-control" /><span asp-validation-for="Titulo" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Autor" class="form-label"></label><input asp-for="Autor" class="form-control" /><span asp-validation-for="Autor" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="ISBN" class="form-label"></label><input asp-for="ISBN" class="form-control" /><span asp-validation-for="ISBN" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="QuantidadeDisponivel" class="form-label"></label><input asp-for="QuantidadeDisponivel" class="form-control" /><span asp-validation-for="QuantidadeDisponivel" class="text-danger"></span></div>
+    <button class="btn btn-primary" type="submit">Salvar</button> <a class="btn btn-secondary" asp-action="Index">Cancelar</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

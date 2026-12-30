@@ -1,0 +1,12 @@
+@model EmprestimoViewModel
+@{ ViewData["Title"] = "Editar empréstimo"; }
+<h1>Editar empréstimo</h1>
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+    <input asp-for="Id" type="hidden" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3"><label asp-for="IdAluno" class="form-label"></label><select asp-for="IdAluno" asp-items="Model.Alunos" class="form-select"><option value="">Selecione o aluno</option></select><span asp-validation-for="IdAluno" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="IdLivro" class="form-label"></label><select asp-for="IdLivro" asp-items="Model.Livros" class="form-select"><option value="">Selecione o livro</option></select><span asp-validation-for="IdLivro" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="DataEmprestimo" class="form-label"></label><input asp-for="DataEmprestimo" class="form-control" /><span asp-validation-for="DataEmprestimo" class="text-danger"></span></div>
+    <button class="btn btn-primary" type="submit">Salvar</button> <a class="btn btn-secondary" asp-action="Index">Cancelar</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
